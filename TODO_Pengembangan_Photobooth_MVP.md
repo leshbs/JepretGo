@@ -38,18 +38,18 @@
 
 ## Tahap 2 — Antrean dan input foto
 
-- [ ] Buat database SQLite beserta tabel pengaturan, versi template, job, dan percobaan cetak.
-- [ ] Simpan status job dan transisi penting dalam transaksi; gunakan koneksi database yang sesuai untuk masing-masing thread.
-- [ ] Tambahkan pengaturan folder input dan tombol mulai/hentikan pemantauan.
-- [ ] Pantau event create, move, dan change untuk JPG/JPEG; tambahkan scan berkala dan scan pemulihan.
-- [ ] Gabungkan event berulang untuk satu kandidat path yang masih ditulis.
-- [ ] Tunggu ukuran dan waktu modifikasi stabil, validasi JPEG, serta jadwalkan ulang file yang belum siap tanpa memblokir file lain.
-- [ ] Tetapkan timeout dan tampilkan kesalahan bila file tidak stabil atau rusak.
-- [ ] Catat job beserta snapshot versi template dan jumlah salinan saat kandidat pertama ditemukan.
-- [ ] Salin original ke penyimpanan aplikasi melalui file sementara; periksa perubahan sumber sebelum dan sesudah penyalinan.
-- [ ] Tetapkan identitas file setelah stabil dan gunakan constraint unik untuk mencegah job ganda.
-- [ ] Buat pilihan file lama saat memulai sesi dan pilihan menangani file yang masuk selama pause.
-- [ ] Pulihkan sesi dan pindai file yang masih tersedia setelah aplikasi dibuka kembali.
+- [x] Buat database SQLite beserta tabel pengaturan, versi template, job, dan percobaan cetak.
+- [x] Simpan status job dan transisi penting dalam transaksi; gunakan koneksi database yang sesuai untuk masing-masing thread.
+- [x] Tambahkan pengaturan folder input dan tombol mulai/hentikan pemantauan.
+- [x] Pantau event create, move, dan change untuk JPG/JPEG; tambahkan scan berkala dan scan pemulihan.
+- [x] Gabungkan event berulang untuk satu kandidat path yang masih ditulis.
+- [x] Tunggu ukuran dan waktu modifikasi stabil, validasi JPEG, serta jadwalkan ulang file yang belum siap tanpa memblokir file lain.
+- [x] Tetapkan timeout dan tampilkan kesalahan bila file tidak stabil atau rusak.
+- [ ] Hubungkan snapshot versi template aktif saat fitur template tersedia; job sudah mencatat jumlah salinan default dan menyediakan kolom versi template.
+- [x] Salin original ke penyimpanan aplikasi melalui file sementara; periksa perubahan sumber sebelum dan sesudah penyalinan.
+- [x] Tetapkan identitas file setelah stabil dan gunakan constraint unik untuk mencegah job ganda.
+- [x] Buat pilihan file lama saat memulai sesi dan pilihan menangani file yang masuk selama pause.
+- [x] Pulihkan sesi dan pindai file yang masih tersedia setelah aplikasi dibuka kembali.
 
 **Selesai jika:** foto baru tercatat sekali, file lambat/rusak ditangani, dan job yang belum selesai dapat dilanjutkan setelah restart. Identitas file mengandalkan asumsi nama unik dari tethering.
 
