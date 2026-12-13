@@ -9,6 +9,7 @@ from PySide6.QtWidgets import QApplication, QMessageBox
 
 from app.ui import MainWindow
 from app.database import initialize
+from app.templates import ensure_default
 
 
 def main() -> int:
@@ -31,6 +32,13 @@ def main() -> int:
     logging.basicConfig(level=logging.INFO, handlers=[handler])
     logging.info("Aplikasi dimulai")
     settings = QSettings(str(data_dir / "settings.ini"), QSettings.Format.IniFormat)
+    try:
+        ensure_default(data_dir / 'photobooth.db', data_dir, str(settings.value('output', '')))
+    except (OSError, sqlite3.Error, ValueError) as exc:
+        logging.exception('Gagal menyiapkan template contoh')
+        QMessageBox.critical(None, 'Template tidak tersedia', str(exc))
+        lock.unlock()
+        return 1
     window = MainWindow(settings, data_dir)
     window.show()
     try:

@@ -187,8 +187,8 @@ class Intake:
             return
         job_id = uuid.uuid4().hex
         with db:
-            db.execute("INSERT OR IGNORE INTO jobs(id,source_path,path_key,template_version,copies,status) VALUES(?,?,?,?,?,?)",
-                       (job_id, str(path), key, get_setting(db, 'active_template') or None, int(get_setting(db, 'copies', '1')), 'DETECTED'))
+            db.execute("INSERT OR IGNORE INTO jobs(id,source_path,path_key,template_version,copies,status,output_dir_snapshot) VALUES(?,?,?,?,?,?,?)",
+                       (job_id, str(path), key, get_setting(db, 'active_template') or None, int(get_setting(db, 'copies', '1')), 'DETECTED', get_setting(db, 'output_folder') or str(self.data_dir / 'output')))
         if db.execute('SELECT 1 FROM jobs WHERE id=?', (job_id,)).fetchone():
             pending[job_id] = {'path': path, 'first': time.monotonic(), 'last': None, 'changed': time.monotonic()}
 

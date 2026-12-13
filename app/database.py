@@ -24,6 +24,8 @@ def initialize(path: Path) -> None:
             source_size INTEGER, source_mtime_ns INTEGER,
             template_version TEXT REFERENCES template_versions(id), copies INTEGER NOT NULL DEFAULT 1,
             status TEXT NOT NULL, original_path TEXT, output_path TEXT, error_message TEXT,
+            output_dir_snapshot TEXT,
+            output_sha256 TEXT,
             created_at TEXT DEFAULT CURRENT_TIMESTAMP, updated_at TEXT DEFAULT CURRENT_TIMESTAMP
         );
         CREATE UNIQUE INDEX IF NOT EXISTS jobs_identity ON jobs(path_key, source_size, source_mtime_ns)
@@ -40,6 +42,17 @@ def initialize(path: Path) -> None:
             created_at TEXT DEFAULT CURRENT_TIMESTAMP, updated_at TEXT DEFAULT CURRENT_TIMESTAMP
         );
         """)
+        columns = {row['name'] for row in db.execute('PRAGMA table_info(jobs)')}
+        if 'output_dir_snapshot' not in columns:
+            db.execute('ALTER TABLE jobs ADD COLUMN output_dir_snapshot TEXT')
+            db.commit()
+        if 'output_sha256' not in columns:
+            db.execute('ALTER TABLE jobs ADD COLUMN output_sha256 TEXT')
+            db.commit()
+        attempt_columns = {row['name'] for row in db.execute('PRAGMA table_info(print_attempts)')}
+        if 'staging_path' not in attempt_columns:
+            db.execute('ALTER TABLE print_attempts ADD COLUMN staging_path TEXT')
+            db.commit()
 
 
 def get_setting(db: sqlite3.Connection, key: str, default: str = "") -> str:

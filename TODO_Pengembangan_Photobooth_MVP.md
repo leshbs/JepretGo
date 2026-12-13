@@ -45,7 +45,7 @@
 - [x] Gabungkan event berulang untuk satu kandidat path yang masih ditulis.
 - [x] Tunggu ukuran dan waktu modifikasi stabil, validasi JPEG, serta jadwalkan ulang file yang belum siap tanpa memblokir file lain.
 - [x] Tetapkan timeout dan tampilkan kesalahan bila file tidak stabil atau rusak.
-- [ ] Hubungkan snapshot versi template aktif saat fitur template tersedia; job sudah mencatat jumlah salinan default dan menyediakan kolom versi template.
+- [x] Hubungkan snapshot versi template contoh dan jumlah salinan saat job ditemukan; job lama tanpa template memakai versi contoh saat pembaruan.
 - [x] Salin original ke penyimpanan aplikasi melalui file sementara; periksa perubahan sumber sebelum dan sesudah penyalinan.
 - [x] Tetapkan identitas file setelah stabil dan gunakan constraint unik untuk mencegah job ganda.
 - [x] Buat pilihan file lama saat memulai sesi dan pilihan menangani file yang masuk selama pause.
@@ -55,29 +55,30 @@
 
 ## Tahap 3 — Pemrosesan gambar awal
 
-- [ ] Buat format konfigurasi template internal dan versi template yang tidak diubah setelah dipakai job.
-- [ ] Buat satu template contoh 4 × 6 sebagai bekal prototipe.
-- [ ] Baca foto original, terapkan orientasi EXIF, dan konversi warna sesuai kebutuhan output.
-- [ ] Implementasikan crop/resize foto dengan mode cover dan contain.
-- [ ] Gabungkan foto dan desain dengan pilihan frame di depan atau foto di depan.
-- [ ] Export JPEG melalui file sementara lalu simpan sebagai output unik di luar folder HFP.
-- [ ] Catat path output dan status job di SQLite; simpan original.
-- [ ] Jalankan pemrosesan di worker agar UI tetap responsif; simpan frame yang sudah diskalakan di cache bila diperlukan.
+- [x] Buat format konfigurasi template internal dan versi template yang tidak diubah setelah dipakai job.
+- [x] Buat satu template contoh 4 × 6 sebagai bekal prototipe.
+- [x] Baca foto original, terapkan orientasi EXIF, dan konversi warna sesuai kebutuhan output.
+- [x] Implementasikan crop/resize foto dengan mode cover dan contain.
+- [x] Gabungkan foto dan desain dengan pilihan frame di depan atau foto di depan.
+- [x] Export JPEG melalui file sementara lalu simpan sebagai output unik di luar folder HFP.
+- [x] Catat path output dan status job di SQLite; simpan original.
+- [x] Jalankan pemrosesan di worker agar UI tetap responsif; cache frame dipertimbangkan setelah pengukuran performa.
 
 **Selesai jika:** satu foto yang masuk otomatis menghasilkan JPEG ber-frame yang sesuai template contoh tanpa intervensi operator.
 
 ## Tahap 4 — Penyerahan cetak dan pemulihan
 
-- [ ] Tambahkan pengaturan folder HFP untuk ukuran dan printer yang dipilih.
-- [ ] Buat worker pengiriman terpisah dengan antrean FIFO berdasarkan urutan penyerahan aplikasi.
-- [ ] Untuk setiap salinan, salin output ke staging dengan nama unik, lalu catat percobaan `SUBMITTING` sebelum file terlihat oleh HFP.
-- [ ] Rename file ke folder HFP yang sesuai tanpa menimpa file lain; setelah berhasil catat `SUBMITTED`.
-- [ ] Simpan setiap salinan sebagai percobaan terpisah; pastikan konfigurasi HFP satu cetak per file.
-- [ ] Tangani kesalahan sebelum penyerahan dengan retry yang aman; pertahankan original dan output.
-- [ ] Setelah restart, tandai `SUBMITTING` yang tidak pasti sebagai `UNKNOWN` dan jangan kirim ulang otomatis.
-- [ ] Tampilkan bahwa `SUBMITTED` berarti file diserahkan, bukan konfirmasi hasil cetak fisik.
-- [ ] Sediakan tindakan operator untuk menandai kasus sudah ditangani atau mengirim ulang setelah pemeriksaan.
-- [ ] Tambahkan pause/resume pengiriman dan reprint sebagai percobaan baru dengan peringatan kemungkinan cetak ganda.
+- [x] Tambahkan pengaturan folder HFP untuk ukuran dan printer yang dipilih.
+- [x] Buat worker pengiriman terpisah dengan antrean FIFO berdasarkan urutan penyerahan aplikasi.
+- [x] Untuk setiap salinan, salin output ke staging dengan nama unik, lalu catat percobaan `SUBMITTING` sebelum file terlihat oleh HFP.
+- [x] Rename file ke folder tujuan tanpa menimpa file lain; setelah berhasil catat `SUBMITTED`. Perilaku deteksi HFP nyata masih perlu diuji.
+- [x] Simpan setiap salinan sebagai percobaan terpisah; verifikasi konfigurasi HFP satu cetak per file masih tertunda pada komputer operasional.
+- [x] Tangani kesalahan sebelum penyerahan dengan retry yang aman; pertahankan original dan output.
+- [x] Setelah restart, tandai `SUBMITTING` yang tidak pasti sebagai `UNKNOWN` dan jangan kirim ulang otomatis.
+- [x] Tampilkan bahwa `SUBMITTED` berarti file diserahkan, bukan konfirmasi hasil cetak fisik.
+- [x] Sediakan tindakan operator untuk menandai kasus sudah ditangani atau mengirim ulang setelah pemeriksaan.
+- [x] Tambahkan pause/resume pengiriman dan reprint sebagai percobaan baru dengan peringatan kemungkinan cetak ganda.
+- [ ] Validasi keseluruhan jalur dengan HFP, media, dan printer pada komputer operasional.
 
 **Selesai jika:** satu foto berjalan dari folder input hingga HFP, dan gangguan pada saat penyerahan tidak menyebabkan pengiriman ulang otomatis yang meragukan.
 
